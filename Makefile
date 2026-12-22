@@ -23,5 +23,8 @@ install: $(HXS_DEFAULT_TARGET)
 
 	$(INSTALL) -m644 $(HXS_DEFAULT_TARGET) "$(DESTDIR)$(backgroundsdir)/hxs/hxs-default-$(WIDTH)x$(HEIGHT).png"
 
+dist:
+	sh ./scripts/mkdist.sh
+
 $(HXS_DEFAULT_TARGET): $(HXS_DEFAULT)
 	$(RSVG_CONVERT) -w $(WIDTH) -h $(HEIGHT) $(HXS_DEFAULT) -o $(HXS_DEFAULT_TARGET)
